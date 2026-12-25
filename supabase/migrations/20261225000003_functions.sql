@@ -47,7 +47,8 @@ begin
   perform pg_advisory_xact_lock(7261);
   if exists (select 1 from public.profiles p where p.user_id = uid) then
     raise exception 'you already belong to a family' using errcode = '23505'; end if;
-  if exists (select 1 from public.families) and not (select s.open_signup from private.settings s) then
+  if not exists (select 1 from private.settings s where s.open_signup
+      or (lower(s.owner_email) = lower(auth.jwt() ->> 'email') and not exists (select 1 from public.families))) then
     raise exception 'Rill is invite-only' using errcode = '42501'; end if;
 
   insert into public.families (name) values (family_name) returning id into fam;

@@ -33,7 +33,7 @@ AI summaries, notifications and children's profiles are later migrations; nothin
 - YouTube is credited on every screen that shows its content.
 
 ## Milestones
-1. **Foundation:** project, sign-in, family setup, invites, both languages and themes.
+1. **Foundation (built Dec 25, 2026; not deployed yet):** project, sign-in, family setup, invites, both languages and themes.
 2. **YouTube sync:** link detection, channel import, seed channel, scheduled checks, quota guard.
 3. **Home and player:** feed by date and channel, filters, both playback options.
 4. **Quick Add, topics, library, channels.**

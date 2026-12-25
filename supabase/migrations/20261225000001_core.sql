@@ -6,7 +6,8 @@ create schema if not exists private;
 -- Settings ------------------------------------------------------------------
 create table private.settings (
   only_row boolean primary key default true check (only_row),
-  open_signup boolean not null default false   -- false: one family, everyone else joins by invite
+  owner_email text,                            -- the only account that may create the first family
+  open_signup boolean not null default false   -- true: anyone who signs in may create a family
 );
 insert into private.settings default values;
 

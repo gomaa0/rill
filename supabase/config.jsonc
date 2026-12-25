@@ -1,0 +1,39 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "rill",
+  "api": { "enabled": true, "port": 54321, "schemas": ["public"], "extra_search_path": ["public"], "max_rows": 1000 },
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+  },
+  // Local inbox: sign-in codes land at http://127.0.0.1:54324
+  "local_smtp": { "enabled": true, "port": 54324 },
+  "auth": {
+    "enabled": true,
+    "site_url": "http://127.0.0.1:3000",
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "rate_limit": { "email_sent": 100, "sign_in_sign_ups": 100, "token_verifications": 100 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "max_frequency": "1s",
+      "otp_length": 6,
+      "otp_expiry": 600,
+      // Both emails carry the code, not a link: a link would open outside the installed iPhone app.
+      "template": {
+        "magic_link": { "subject": "Your Rill code | رمز الدخول إلى Rill", "content_path": "./supabase/templates/code.html" },
+        "confirmation": { "subject": "Your Rill code | رمز الدخول إلى Rill", "content_path": "./supabase/templates/code.html" }
+      }
+    }
+  },
+  // Not used by Rill
+  "realtime": { "enabled": false },
+  "studio": { "enabled": false },
+  "storage": { "enabled": false },
+  "edge_runtime": { "enabled": false },
+  "analytics": { "enabled": false }
+}

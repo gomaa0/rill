@@ -24,6 +24,11 @@ insert into videos (id, channel_id, title, published_at) values
 
 -- Admin creates the family
 select t.login('a@x.test'); set role authenticated;
+select t.refused('nobody can claim a new install before the owner is set', $$select create_family('x','x')$$);
+reset role; update private.settings set owner_email = 'A@x.test';
+select t.login('c@x.test'); set role authenticated;
+select t.refused('only the owner can create the first family', $$select create_family('x','x')$$);
+select t.login('a@x.test');
 insert into v select 'fam', create_family('Test family','Admin');
 insert into v select 'A', id from my_profiles();
 select t.ok('29 starter topics', (select count(*) = 29 from topics));
