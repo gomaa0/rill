@@ -1,0 +1,107 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T04:00:00Z"
+ },
+ "title": "Rill mobile screens",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home by date",
+   "is_interactive": true
+  },
+  "HomeChannels.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Home by channel",
+   "is_interactive": true
+  },
+  "QuickAdd.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Quick Add",
+   "is_interactive": true
+  },
+  "Library.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Library",
+   "is_interactive": true
+  },
+  "Channels.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Channels",
+   "is_interactive": true
+  },
+  "Player.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Player",
+   "is_interactive": true
+  },
+  "HomeArabic.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Home in Arabic",
+   "is_interactive": true
+  },
+  "HomeDark.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Home, dark",
+   "is_interactive": true
+  },
+  "Desktop.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 1300,
+   "h": 900,
+   "title": "Home on desktop",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HomeChannels.dc.html",
+  "QuickAdd.dc.html",
+  "Library.dc.html",
+  "Channels.dc.html",
+  "Player.dc.html",
+  "HomeArabic.dc.html",
+  "HomeDark.dc.html",
+  "Desktop.dc.html"
+ ],
+ "notes": {
+  "sample": {
+   "x": 0,
+   "y": -560,
+   "w": 620,
+   "text": "Phase 1 screens for review. Every channel, video and count here is invented sample content, and the drawings stand in for real YouTube thumbnails. Press Play on any screen to tap through the main navigation."
+  }
+ },
+ "designSystems": []
+}
