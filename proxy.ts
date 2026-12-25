@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const open = ['/login', '/invite/'];
+const open = ['/login', '/invite/', '/api/cron/']; // the scheduled job checks its own secret
 
 /** Keeps the session fresh and sends signed-out visitors to the sign-in page. */
 export async function proxy(request: NextRequest) {

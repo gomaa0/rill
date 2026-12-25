@@ -340,6 +340,14 @@ isOneToOne: false
             "accept_invite":
 { Args: { "display_name": string,"locale"?: string,"token": string }; Returns: string
                            },
+"allow_action":
+{ Args: { "p_key": string,"p_max": number }; Returns: boolean
+                           },
+"claim_channels":
+{ Args: { "p_limit": number }; Returns: {
+              "channel_id": string,"checked_before": boolean,"uploads_playlist_id": string
+            }[]
+                           },
 "create_family":
 { Args: { "display_name": string,"family_name": string,"locale"?: string }; Returns: string
                            },
@@ -351,8 +359,16 @@ isOneToOne: false
               "backlog": boolean,"channel_id": string,"published_at": string,"video_id": string,"watched": boolean
             }[]
                            },
+"finish_channels":
+{ Args: { "p_failed"?: Json,"p_ok": (string)[] }; Returns: undefined
+                           },
 "merge_topics":
 { Args: { "source": string,"target": string }; Returns: undefined
+                           },
+"my_channels":
+{ Args: { "p_profile": string }; Returns: {
+              "avatar_url": string,"channel_id": string,"failing": boolean,"handle": string,"last_ok_at": string,"newest_at": string,"shared": boolean,"title": string,"unavailable": boolean
+            }[]
                            },
 "my_profiles":
 { Args: Record<PropertyKey, never>; Returns: {
@@ -378,6 +394,15 @@ isOneToOne: false
                            },
 "set_member_role":
 { Args: { "new_role": string,"target": string }; Returns: undefined
+                           },
+"stale_videos":
+{ Args: { "p_limit": number }; Returns: string[]
+                           },
+"take_quota":
+{ Args: { "p_bucket": string,"p_ceiling": number,"p_units": number }; Returns: boolean
+                           },
+"unknown_videos":
+{ Args: { "p_ids": (string)[] }; Returns: string[]
                            }
           }
           Enums: {

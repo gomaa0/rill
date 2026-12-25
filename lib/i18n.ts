@@ -23,7 +23,20 @@ const en = {
   },
   home: { title: 'Home', empty: 'New videos from your channels will show up here once YouTube is connected.', action: 'See tracked channels' },
   library: { title: 'Library', familyTopics: 'Family topics', myTopics: 'My topics', noSubtopics: 'No subtopics', emptyTopic: 'Nothing filed here yet.', subtopics: 'Subtopics' },
-  channels: { title: 'Channels', waiting: 'Details arrive with the first YouTube sync', empty: 'No channels tracked yet.', family: 'Family' },
+  channels: {
+    title: 'Channels', add: 'Add channels', waiting: 'Waiting for the first check', empty: 'No channels tracked yet.', family: 'Family',
+    newest: 'Newest video', noVideos: 'No videos yet', failing: 'The last check failed; Rill will try again', gone: 'No longer on YouTube',
+    credit: 'Channel details come from YouTube.',
+  },
+  addChannels: {
+    title: 'Add channels', intro: 'Rill checks these for new videos.', label: 'Links or @handles, any number',
+    file: 'Choose a file', fileHelp: 'CSV (such as your Google Takeout subscriptions), JSON or text',
+    who: 'Who follows them', me: 'Only me', family: 'The whole family', submit: 'Add channels', working: 'Looking them up…',
+    added: { one: '# channel added', other: '# channels added' } as Forms,
+    already: { one: '# was already on your list', other: '# were already on your list' } as Forms,
+    nothingNew: 'No new channels added', notFound: 'These weren’t found:',
+    notFoundHelp: 'For a youtube.com/c/… link, open the channel on YouTube and copy its @handle instead.',
+  },
   settings: {
     you: 'You', theme: 'Appearance', system: 'Match device', light: 'Light', dark: 'Dark',
     familyHeading: 'Family', members: 'Members', admin: 'Admin', member: 'Member', youTag: 'you',
@@ -38,6 +51,9 @@ const en = {
     family: 'Enter a family name of up to 80 characters.', inviteOnly: 'Rill is invite-only. Ask a family admin for an invite link.',
     invite: 'This invite doesn’t work for this account. It may have expired, been used, or been sent to another email.',
     lastAdmin: 'A family needs at least one admin.', generic: 'Something went wrong. Nothing was changed; please try again.',
+    noLinks: 'No YouTube links or @handles found in that text.', tooMany: 'That’s too much at once. Add up to 500 channels at a time.',
+    notConnected: 'YouTube isn’t connected yet, so channels can’t be looked up.', busy: 'That’s a lot of adding. Try again in an hour.',
+    quota: 'Today’s YouTube allowance is used up. It resets at midnight Pacific Time.', youtube: 'YouTube didn’t answer properly. Try again in a few minutes.',
     pageTitle: 'This page didn’t load', retry: 'Try again', notFound: 'We couldn’t find that page.', goHome: 'Go to Home',
   },
 };
@@ -59,7 +75,20 @@ const ar: Dict = {
   },
   home: { title: 'الرئيسية', empty: 'ستظهر هنا الفيديوهات الجديدة من قنواتك بعد ربط YouTube.', action: 'عرض القنوات المتابَعة' },
   library: { title: 'المكتبة', familyTopics: 'مواضيع العائلة', myTopics: 'مواضيعي', noSubtopics: 'لا مواضيع فرعية', emptyTopic: 'لا شيء هنا بعد.', subtopics: 'المواضيع الفرعية' },
-  channels: { title: 'القنوات', waiting: 'تصل التفاصيل مع أول مزامنة مع YouTube', empty: 'لا قنوات متابَعة بعد.', family: 'العائلة' },
+  channels: {
+    title: 'القنوات', add: 'إضافة قنوات', waiting: 'بانتظار أول فحص', empty: 'لا قنوات متابَعة بعد.', family: 'العائلة',
+    newest: 'أحدث فيديو', noVideos: 'لا فيديوهات بعد', failing: 'تعذّر آخر فحص، وسيحاول Rill مجددًا', gone: 'لم تعد على YouTube',
+    credit: 'تفاصيل القنوات من YouTube.',
+  },
+  addChannels: {
+    title: 'إضافة قنوات', intro: 'يبحث Rill عن الفيديوهات الجديدة فيها.', label: 'روابط أو معرّفات تبدأ بـ @، بأي عدد',
+    file: 'اختيار ملف', fileHelp: 'CSV (مثل اشتراكاتك من Google Takeout) أو JSON أو نص',
+    who: 'من يتابعها', me: 'أنا فقط', family: 'العائلة كلها', submit: 'إضافة القنوات', working: 'جارٍ البحث عنها…',
+    added: { one: 'أُضيفت قناة واحدة', two: 'أُضيفت قناتان', few: 'أُضيفت # قنوات', many: 'أُضيفت # قناة', other: 'أُضيفت # قناة' },
+    already: { one: 'قناة واحدة كانت في قائمتك', two: 'قناتان كانتا في قائمتك', few: '# قنوات كانت في قائمتك', many: '# قناة كانت في قائمتك', other: '# قناة كانت في قائمتك' },
+    nothingNew: 'لم تُضف قنوات جديدة', notFound: 'لم نجد هذه:',
+    notFoundHelp: 'إن كان الرابط من نوع youtube.com/c/… فافتح القناة على YouTube وانسخ معرّفها الذي يبدأ بـ @.',
+  },
   settings: {
     you: 'أنت', theme: 'المظهر', system: 'مثل الجهاز', light: 'فاتح', dark: 'داكن',
     familyHeading: 'العائلة', members: 'الأفراد', admin: 'مشرف', member: 'عضو', youTag: 'أنت',
@@ -74,6 +103,9 @@ const ar: Dict = {
     family: 'أدخل اسمًا للعائلة لا يزيد على 80 حرفًا.', inviteOnly: 'الدخول إلى Rill بالدعوة فقط. اطلب رابط دعوة من مشرف العائلة.',
     invite: 'هذه الدعوة لا تعمل مع هذا الحساب. ربما انتهت أو استُخدمت أو أُرسلت إلى بريد آخر.',
     lastAdmin: 'تحتاج العائلة إلى مشرف واحد على الأقل.', generic: 'حدث خطأ ولم يتغير شيء. حاول مجددًا.',
+    noLinks: 'لم نجد في النص روابط YouTube أو معرّفات تبدأ بـ @.', tooMany: 'هذا كثير دفعة واحدة. أضف 500 قناة كحد أقصى في المرة.',
+    notConnected: 'لم يتم ربط YouTube بعد، فلا يمكن البحث عن القنوات.', busy: 'أضفت الكثير. حاول مجددًا بعد ساعة.',
+    quota: 'انتهى رصيد YouTube لهذا اليوم. يتجدد عند منتصف الليل بتوقيت المحيط الهادئ.', youtube: 'لم يستجب YouTube كما يجب. حاول مجددًا بعد بضع دقائق.',
     pageTitle: 'لم يتم تحميل الصفحة', retry: 'إعادة المحاولة', notFound: 'لم نجد هذه الصفحة.', goHome: 'إلى الرئيسية',
   },
 };
@@ -82,3 +114,11 @@ export const dict = (l: Locale): Dict => (l === 'ar' ? ar : en);
 export const subtopicCount = (l: Locale, n: number) => n === 0 ? dict(l).library.noSubtopics : l === 'ar'
   ? plural(l, n, { one: 'موضوع فرعي واحد', two: 'موضوعان فرعيان', few: '# مواضيع فرعية', many: '# موضوعًا فرعيًا', other: '# موضوع فرعي' })
   : plural(l, n, { one: '# subtopic', other: '# subtopics' });
+
+/** "3 hours ago", with 0-9 digits in both languages. */
+export function ago(l: Locale, then: Date, now: Date) {
+  const s = Math.min(0, (then.getTime() - now.getTime()) / 1000);
+  const units = [['year', 31_536_000], ['month', 2_592_000], ['week', 604_800], ['day', 86_400], ['hour', 3600], ['minute', 60]] as const;
+  const [unit, size] = units.find(([, n]) => -s >= n) ?? ['minute', 60];
+  return new Intl.RelativeTimeFormat(`${l}-u-nu-latn`, { numeric: 'auto' }).format(Math.ceil(s / size), unit);
+}

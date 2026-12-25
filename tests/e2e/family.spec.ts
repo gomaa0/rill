@@ -1,32 +1,7 @@
-import { execFileSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { clearMail, code, reset, signIn, sql } from './helpers';
 
-const DB = 'postgresql://postgres:postgres@127.0.0.1:54322/postgres'; // the local stack only
-const MAIL = 'http://127.0.0.1:54324/api/v1';
-const sql = (q: string) => execFileSync('psql', [DB, '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-c', q], { encoding: 'utf8' }).trim();
-
-async function code(email: string) {
-  let found = '';
-  await expect.poll(async () => {
-    const list = await (await fetch(`${MAIL}/search?query=${encodeURIComponent(`to:"${email}"`)}`)).json();
-    if (!list.messages?.length) return '';
-    const mail = await (await fetch(`${MAIL}/message/${list.messages[0].ID}`)).json();
-    return (found = mail.Text.match(/\b\d{6}\b/)?.[0] ?? '');
-  }).toMatch(/^\d{6}$/);
-  return found;
-}
-
-async function signIn(page: Page, email: string) {
-  await page.getByLabel('Email').fill(email);
-  await page.getByRole('button', { name: 'Email me a code' }).click();
-  await page.getByLabel('Code from the email').fill(await code(email));
-  await page.getByRole('button', { name: 'Sign in' }).click();
-}
-
-test.beforeAll(async () => {
-  sql(`truncate public.families cascade; delete from auth.users; update private.settings set owner_email = 'owner@rill.test', open_signup = false`);
-  await fetch(`${MAIL}/messages`, { method: 'DELETE' });
-});
+test.beforeAll(reset);
 
 test('a family is created, joined by invite, and closed to everyone else', async ({ page, browser }) => {
   // Signed-out visitors only reach sign-in
@@ -103,7 +78,7 @@ test('a family is created, joined by invite, and closed to everyone else', async
   await expect(page).toHaveURL(/\/login$/);
   const secondDevice = await (await browser.newContext()).newPage();
   await secondDevice.goto('/login');
-  await fetch(`${MAIL}/messages`, { method: 'DELETE' });
+  await clearMail();
   await signIn(secondDevice, 'owner@rill.test');
   await expect(secondDevice.locator('html')).toHaveAttribute('dir', 'rtl');
 });
@@ -111,14 +86,14 @@ test('a family is created, joined by invite, and closed to everyone else', async
 for (const width of [360, 1300]) test(`nothing overflows sideways at ${width}px`, async ({ page }) => {
   sql(`delete from auth.users where email = 'wide@rill.test'`);
   sql(`insert into public.family_invites (family_id, email, token_hash) select id, 'wide@rill.test', sha256('${'w'.repeat(43)}') from public.families on conflict (token_hash) do update set accepted_at = null`);
-  await fetch(`${MAIL}/messages`, { method: 'DELETE' });
+  await clearMail();
   await page.setViewportSize({ width, height: 844 });
   await page.goto(`/invite/${'w'.repeat(43)}`);
   await signIn(page, 'wide@rill.test');
   await page.getByLabel('Your name').fill('A very long name that keeps going and going for a while');
   await page.getByRole('button', { name: 'Join family' }).click();
   await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible();
-  for (const path of ['/', '/library', '/channels', '/settings']) for (const lang of ['English', 'العربية']) {
+  for (const path of ['/', '/library', '/channels', '/channels/add', '/settings']) for (const lang of ['English', 'العربية']) {
     await page.goto('/settings');
     await page.getByRole('button', { name: lang }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang === 'English' ? 'en' : 'ar');

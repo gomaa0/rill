@@ -112,3 +112,25 @@ reset role;
 set role anon;
 select t.refused('signed-out visitors can read nothing', $$select * from public.videos$$);
 reset role;
+
+-- Sync helpers
+select t.login('a@x.test'); set role authenticated;
+select t.refused('people cannot touch the quota counter', $$select take_quota('general', 1, 10)$$);
+select t.refused('people cannot claim sync work', $$select * from claim_channels(1)$$);
+update channel_subscriptions set removed_at = null where profile_id is null;
+select t.ok('admin sees the shared channel', (select count(*) = 1 from my_channels((select id from v where k='A'))));
+select t.ok('nobody can list another profile''s channels', (select count(*) = 0 from my_channels((select id from v where k='B'))));
+select t.login('b@x.test');
+select t.ok('a muted channel is not listed', (select count(*) = 0 from my_channels((select id from v where k='B'))));
+reset role;
+grant usage on schema t to service_role; grant execute on all functions in schema t to service_role;
+set role service_role;
+select t.ok('quota is reserved up to the ceiling', take_quota('search', 6, 10) and take_quota('search', 4, 10) and not take_quota('search', 1, 10));
+select t.ok('actions are limited per hour', allow_action('k', 2) and allow_action('k', 2) and not allow_action('k', 2) and allow_action('other', 2));
+update channels set uploads_playlist_id = 'UUruPFdKtGG8Oz5dvha6WWgA' where id = 'UCruPFdKtGG8Oz5dvha6WWgA';
+select t.ok('a due channel is claimed once', (select count(*) = 1 from claim_channels(10)) and (select count(*) = 0 from claim_channels(10)));
+select finish_channels('{}', '{"UCruPFdKtGG8Oz5dvha6WWgA":"boom"}');
+select t.ok('a failed channel waits before the next try', (select failures = 1 and next_check_at > now() + interval '50 minutes' from private.channel_sync where channel_id = 'UCruPFdKtGG8Oz5dvha6WWgA'));
+select finish_channels('{UCruPFdKtGG8Oz5dvha6WWgA}');
+select t.ok('a good check clears the failure', (select failures = 0 and last_error is null and last_ok_at is not null from private.channel_sync where channel_id = 'UCruPFdKtGG8Oz5dvha6WWgA'));
+reset role;
