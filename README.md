@@ -8,12 +8,16 @@ Built with Next.js, TypeScript and Supabase (Postgres and sign-in).
 
 ## Run it on your computer
 
-Needs Node 22 or later and Docker.
+Needs [Node](https://nodejs.org) 22 or later, Git, and [Docker Desktop](https://www.docker.com/products/docker-desktop/), running.
 
-1. Run `npm install`, then `npm run db:start`.
-2. Copy `.env.example` to `.env.local` and paste in the publishable key that the last command printed.
-3. Choose who may create the family (see "The owner" below). The local database is at `postgresql://postgres:postgres@127.0.0.1:54322/postgres`.
-4. Run `npm run dev` and open http://localhost:3000. Sign-in emails arrive at http://127.0.0.1:54324, not in a real inbox.
+1. Run `npm install`.
+2. Run `npm run local -- you@example.com`, with the email you'll sign in with. It starts a local database, writes `.env.local` and makes you the owner. The first run downloads a lot.
+3. Run `npm run dev` and open http://localhost:3000.
+4. Sign in. The code arrives at http://127.0.0.1:54324, not in your real inbox.
+
+To look up real channels, put a YouTube Data API key after `YOUTUBE_API_KEY=` in `.env.local` and restart `npm run dev`. Nothing runs on a schedule locally: checks happen when you add a channel.
+
+To stop, press Ctrl+C, then run `npx supabase stop`. Your data is kept for next time.
 
 ## The owner
 
